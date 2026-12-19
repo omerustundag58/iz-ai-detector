@@ -1,12 +1,34 @@
-# İz — yerel AI metin triyajı
+<p align="center">
+  <img src="docs/branding/iz-logo.png" width="140" alt="İz logosu: koyu zeminde metin satırlarından oluşan bir İ ve lime yeşili nokta">
+</p>
 
-Tek sayfalık bir demo: yapıştırdığınız metnin doküman genelinde AI/insan bandını, cümle bazlı ısı haritasını ve birkaç yazım sinyalini gösterir. Sonuç bir **kanıt** değil, **triyajdır**; nihai kararı insan verir.
+<h1 align="center">İz</h1>
 
-- **Türkçe + İngilizce** metin
-- **Cümle ısı haritası** ve paragraf kırılımı (karışık metinlerde insan/AI geçişini gösterir)
+<p align="center"><b>Yerelde ve offline çalışan AI metin triyajı — Türkçe ve İngilizce.</b></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Rust-Axum-DEA584?logo=rust&logoColor=white" alt="Rust">
+  <img src="https://img.shields.io/badge/Python-FastAPI-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Android-Jetpack_Compose-3DDC84?logo=android&logoColor=black" alt="Android">
+  <img src="https://img.shields.io/badge/durum-demo%20prototip-blue" alt="durum: demo prototip">
+</p>
+
+İz, yapıştırdığınız metnin doküman genelinde AI/insan bandını, cümle bazlı ısı haritasını (paragraf kırılımıyla birlikte) ve birkaç yazım sinyalini tek ekranda gösterir. Her şey makinenizde çalışır: login yok, veritabanı yok, bulut yok; metin dışarı çıkmaz.
+
+> Bu bir demo/prototiptir. Sonuç bir **kanıt değil, triyajdır**; nihai kararı insan verir.
+
+## Ekran görüntüleri
+
+| Web (masaüstü) | Android |
+| :---: | :---: |
+| ![Web arayüzü: karışık bir metin için doküman bandı, paragraf kırılımlı cümle ısı haritası ve sinyaller](docs/screenshots/web.png) | ![Android sonuç ekranı: bant, skor ve sinyal görünümü](docs/screenshots/android.png) |
+
+## Ne yapar?
+
+- **Bant:** doküman için `insan olası` / `belirsiz` / `AI olası`
+- **Isı haritası:** cümle cümle skorlar, paragraf kırılımı korunur — karışık metinlerde insan/AI geçişini gösterir
 - **Sinyaller:** cümle uzunluğu çeşitliliği (burstiness), kalıp bitişleri (`-dır/-dir/...`), geçiş kalıpları
 - 40–1.500 kelime; tipik CPU süresi 150–250 ms (170 kelime)
-- Login, veritabanı, ödeme, bulut yok. Metin dışarı çıkmaz.
 
 ## Mimari
 
@@ -15,67 +37,83 @@ tarayıcı ──► Rust / Axum :3000 ──► Python / FastAPI :8000
              statik UI + proxy       BERTurk / RoBERTa inference
 ```
 
-Rust katmanı UI'ı servis eder ve `/api/analyze` isteğini Python servisine proxy'ler. Model ekosistemi Python'da olduğu için inference Python'da; Rust API/statik katmanı olarak kalıyor.
+Rust katmanı statik UI'ı servis eder ve `/api/analyze` isteğini Python servisine proxy'ler. Model ekosistemi Python'da olduğu için inference Python'da; Rust API/statik katman olarak kalır. İki model kullanılır:
 
-## Gereksinimler
+- `ads2009/turkish-ai-text-detector-berturk-v11-gemini` (Türkçe)
+- `fakespot-ai/roberta-base-ai-text-detection-v1` (İngilizce)
+
+İlk çalıştırmada modeller Hugging Face'ten indirilir ve `~/.cache/huggingface` altında önbelleğe alınır; sonrasında tamamen **offline** çalışır.
+
+## Hızlı başlangıç
+
+### Gereksinimler
 
 - Linux veya macOS, en az ~8 GB RAM (CPU yeterli)
 - Python 3.12 + [uv](https://docs.astral.sh/uv/) (veya standart `venv`)
 - Rust stable (`rustup` ile kurulabilir)
-- İlk çalıştırmada model indirmesi için internet; sonrasında önbellekten **offline** çalışır
+- İlk model indirmesi için internet; sonrasında offline
 
-## Kurulum
-
-Bu makinede `.venv` ve release binary zaten hazır. Sıfırdan kurulum:
+### Kurulum
 
 ```bash
-cd /home/omer/ai-detector
+git clone https://github.com/omerustundag58/iz-ai-detector.git
+cd iz-ai-detector
 
 # Python ortamı
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r ml/requirements.txt
 
 # Rust sunucusu
-cd server
-cargo build --release
-cd ..
+cargo build --release --manifest-path server/Cargo.toml
 ```
 
-İlk çalıştırmada iki model Hugging Face'ten indirilir ve `~/.cache/huggingface` altında kalır:
+`uv` yerine standart venv: `python3.12 -m venv .venv && .venv/bin/pip install -r ml/requirements.txt`.
 
-- `ads2009/turkish-ai-text-detector-berturk-v11-gemini` (Türkçe)
-- `fakespot-ai/roberta-base-ai-text-detection-v1` (İngilizce)
-
-Demo internetsiz yapılacaksa önce bir kez çevrimiçi çalıştırıp modelleri indirin; sonra ağ kapalıyken de açılır.
-
-## Çalıştırma
+### Çalıştırma
 
 ```bash
-cd /home/omer/ai-detector
 ./run.sh
 ```
 
 Tarayıcıda **http://127.0.0.1:3000** açın. Durdurmak için `Ctrl+C`.
 
-İnternet olmadan demo yapacaksanız (modeller daha önce indirildiyse) Hugging Face'in ağ kontrolünü kapatın:
+Modeller daha önce indirildiyse internetsiz demo yapabilirsiniz (Hugging Face ağ kontrolü kapalı):
 
 ```bash
 HF_HUB_OFFLINE=1 ./run.sh
 ```
 
-Elle çalıştırma:
+Elle çalıştırma — her iki komutu da **repo kökünden** verin:
 
 ```bash
 # terminal 1 — ML servisi
-cd /home/omer/ai-detector
 PYTHONPATH=. .venv/bin/uvicorn ml.app:app --host 127.0.0.1 --port 8000
 
 # terminal 2 — web sunucusu
-cd /home/omer/ai-detector
 BIND=127.0.0.1:3000 ML_URL=http://127.0.0.1:8000 server/target/release/server
 ```
 
 Portlar doluysa `ML_PORT` / `BIND` değiştirin; `run.sh` ikisini birlikte ayarlar.
+
+## Android
+
+Aynı triyaj deneyiminin native Compose sürümü `android/` altında: uygulama adı **İz**, paket `com.omer.izdetector`. Gereksinimler: Android SDK 36, JDK 17+ ve bir emülatör veya cihaz; aşağıdaki komutta `ANDROID_HOME` yolunu kendi SDK kurulumunuza göre ayarlayın.
+
+```bash
+cd android
+ANDROID_HOME=$HOME/Android/Sdk ./gradlew :app:assembleDebug
+
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb shell am start -n com.omer.izdetector/.MainActivity
+```
+
+Uygulama varsayılan olarak emülatörden host makinedeki Rust proxy'ye `http://10.0.2.2:3000` adresinden bağlanır. Fiziksel cihazda host'un LAN IP'sini kullanın; Rust'ı LAN'a açmak için:
+
+```bash
+BIND=0.0.0.0:3000 ./run.sh
+```
+
+Adres, uygulamanın sağ üstündeki **API** düğmesinden değiştirilebilir ve cihazda saklanır. Demo amaçlı düz HTTP kullanılır (`usesCleartextTraffic`); üretimde HTTPS gerekir. Android build çıktıları `.gitignore` ile hariç tutulur.
 
 ## API
 
@@ -100,11 +138,7 @@ curl -s -X POST http://127.0.0.1:8000/analyze \
     { "text": "Dün gece...", "score": 0.0, "words": 24, "paragraph": 0 },
     { "text": "Bu bağlamda...", "score": 0.5264, "words": 21, "paragraph": 1 }
   ],
-  "signals": {
-    "burstiness": 0.57,
-    "suffix_monotony": 0.50,
-    "transition_density": 0.59
-  },
+  "signals": { "burstiness": 0.57, "suffix_monotony": 0.50, "transition_density": 0.59 },
   "model": "BERTurk v11",
   "model_id": "ads2009/turkish-ai-text-detector-berturk-v11-gemini",
   "disclaimer": "Bu sonuç kanıt değil, triyajdır..."
@@ -125,10 +159,18 @@ Metin paragraflara ayrılır; her paragraf (gerekirse ~350 kelimelik parçalara 
 - Skor bir olasılık değil, kalibre edilmiş bir bant göstergesidir. Özellikle Türkçe tespit deneyseldir.
 - Sonuç tek başına disiplin/akademik suç kanıtı olarak kullanılmamalıdır.
 
+## Demo akışı
+
+1. **İnsan metni** → yeşil, düşük skor.
+2. **AI metni** → kırmızı, yüksek skor; düşük çeşitlilik ve kalıp bitişleri.
+3. **Karışık metin** → ilk paragraf yeşil, ikinci paragraf kırmızı; "vay" anı.
+4. **Akademik metin** → yüksek skorlu yanlış pozitif; sınırları anlatmak için.
+5. Kısa metin deneyin → 40 kelime uyarısı.
+
 ## Proje yapısı
 
 ```
-ai-detector/
+iz-ai-detector/
 ├── ml/
 │   ├── app.py              # FastAPI, model yükleme, paragraf/cümle skorlama
 │   └── requirements.txt
@@ -146,36 +188,6 @@ ai-detector/
 ├── run.sh
 └── README.md
 ```
-
-## Android
-
-Aynı triyaj deneyiminin native Compose sürümü `android/` altında. Uygulama adı **İz**, paket `com.omer.izdetector`.
-
-Gereksinimler: Android SDK 36, JDK 17+ ve bir emülatör/cihaz. Bu makinede AVD `iz_test` (Android 16, x86_64) hazır.
-
-```bash
-cd /home/omer/ai-detector/android
-ANDROID_HOME=$HOME/Android/Sdk ./gradlew :app:assembleDebug
-
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb shell am start -n com.omer.izdetector/.MainActivity
-```
-
-Uygulama varsayılan olarak emülatörden host makinedeki Rust proxy'ye `http://10.0.2.2:3000` adresinden bağlanır. Fiziksel cihazda host'un LAN IP'sini kullanın; Rust'ı LAN'a açmak için:
-
-```bash
-BIND=0.0.0.0:3000 ./run.sh
-```
-
-Adres, uygulamanın sağ üstündeki **API** düğmesinden değiştirilebilir ve cihazda saklanır. Demo amaçlı düz HTTP kullanılır (`usesCleartextTraffic`); üretimde HTTPS gerekir. Android build çıktıları `.gitignore` ile hariç tutulur.
-
-## Demo akışı
-
-1. **İnsan metni** → yeşil, düşük skor.
-2. **AI metni** → kırmızı, yüksek skor; düşük çeşitlilik ve kalıp bitişleri.
-3. **Karışık metin** → ilk paragraf yeşil, ikinci paragraf kırmızı; "vay" anı.
-4. **Akademik metin** → yüksek skorlu yanlış pozitif; sınırları anlatmak için.
-5. Kısa metin deneyin → 40 kelime uyarısı.
 
 ## Sorun giderme
 
