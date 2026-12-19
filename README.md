@@ -137,9 +137,37 @@ ai-detector/
 │   ├── static/             # index.html, style.css, app.js
 │   └── Cargo.toml
 ├── samples/                # demo metinleri + manifest.json
+├── android/                # native Android (Jetpack Compose)
+│   ├── app/src/main/kotlin/com/omer/izdetector/
+│   │   ├── MainActivity.kt
+│   │   ├── data/DetectorApi.kt
+│   │   └── ui/IzScreen.kt + ui/theme/
+│   └── app/src/main/assets/samples/
 ├── run.sh
 └── README.md
 ```
+
+## Android
+
+Aynı triyaj deneyiminin native Compose sürümü `android/` altında. Uygulama adı **İz**, paket `com.omer.izdetector`.
+
+Gereksinimler: Android SDK 36, JDK 17+ ve bir emülatör/cihaz. Bu makinede AVD `iz_test` (Android 16, x86_64) hazır.
+
+```bash
+cd /home/omer/ai-detector/android
+ANDROID_HOME=$HOME/Android/Sdk ./gradlew :app:assembleDebug
+
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb shell am start -n com.omer.izdetector/.MainActivity
+```
+
+Uygulama varsayılan olarak emülatörden host makinedeki Rust proxy'ye `http://10.0.2.2:3000` adresinden bağlanır. Fiziksel cihazda host'un LAN IP'sini kullanın; Rust'ı LAN'a açmak için:
+
+```bash
+BIND=0.0.0.0:3000 ./run.sh
+```
+
+Adres, uygulamanın sağ üstündeki **API** düğmesinden değiştirilebilir ve cihazda saklanır. Demo amaçlı düz HTTP kullanılır (`usesCleartextTraffic`); üretimde HTTPS gerekir. Android build çıktıları `.gitignore` ile hariç tutulur.
 
 ## Demo akışı
 
