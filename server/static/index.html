@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f11">
+  <title>İz — AI Metin Dedektörü</title>
+  <meta name="description" content="Yerel BERTurk modeliyle AI metin triyajı. Cümle cümle ısı haritası, sinyal paneli, insan/olası bantları.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0f11'/%3E%3Ctext x='30' y='45' font-family='Georgia,serif' font-size='34' fill='%23ece7dd' text-anchor='middle'%3E%C4%B0Z%3C/text%3E%3Ccircle cx='51' cy='43' r='4' fill='%23c8f560'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <div class="brand">
+      <span class="wordmark">İZ<span class="dot" aria-hidden="true"></span></span>
+      <div class="brand-text">
+        <span class="brand-sub">AI metin triyajı</span>
+        <span class="badge mono" id="modelBrand">yerel model · BERTurk</span>
+      </div>
+    </div>
+    <details class="how">
+      <summary class="mono">nasıl çalışır?</summary>
+      <div class="how-body">
+        <p>Yapıştırdığınız metin paragraflara ve cümlelere ayrılır; her paragraf bu
+        makinede çalışan bir BERTurk modeli tarafından puanlanır. Cümle skorları
+        paragraf skoruna göre hizalanır. Sinyaller (cümle çeşitliliği, kalıp
+        bitişleri, geçiş kalıpları) ayrı bir açıklama katmanıdır; bant ve AI
+        olasılığı paragraf skorlarından türetilir.</p>
+        <ul>
+          <li><span class="mono k">skor</span> 0 = insan gibi, 1 = AI gibi.</li>
+          <li><span class="mono k">bant</span> İnsan olası / Belirsiz / AI olası.</li>
+          <li><span class="mono k">sinyaller</span> yüksek cümle çeşitliliği insanı, yüksek kalıp bitişleri AI'ı işaret eder.</li>
+          <li><span class="mono k">uyarı</span> sonuç kanıt değil, triyajdır.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="card input-card" aria-labelledby="inputTitle">
+    <h1 id="inputTitle" class="visually-hidden">Metin analizi</h1>
+
+    <div class="samples" id="samples" hidden>
+      <span class="samples-label mono">örnekler</span>
+      <div class="sample-chips" id="sampleChips"></div>
+    </div>
+
+    <label class="field-label serif" for="text">Metin</label>
+    <textarea id="text" spellcheck="false" autocomplete="off"
+      placeholder="Metni buraya yapıştırın… (Ctrl/⌘ + Enter ile analiz)"></textarea>
+
+    <div class="input-foot">
+      <span class="wordcount mono"><span id="wordCount">0</span> kelime<span class="hint" id="wcHint"> · en az 40 kelime</span></span>
+      <div class="btn-row">
+        <button type="button" id="clearBtn" class="btn ghost">Temizle</button>
+        <button type="button" id="analyzeBtn" class="btn primary">Analiz Et</button>
+      </div>
+    </div>
+
+    <p class="error" id="error" role="alert" hidden></p>
+  </section>
+
+  <section class="card results-card" id="resultsCard" aria-live="polite">
+    <div class="scan-bar" id="scanBar" aria-hidden="true"></div>
+
+    <div class="empty" id="emptyState">
+      <div class="rule" aria-hidden="true"></div>
+      <p class="empty-lead serif">Bir metin yapıştırın, cümle cümle bakalım.</p>
+      <ol class="steps mono">
+        <li><span class="step-n">01</span> metni yapıştırın ya da bir örnek seçin</li>
+        <li><span class="step-n">02</span> <em>Analiz Et</em>e basın</li>
+        <li><span class="step-n">03</span> renkleri okuyun: yeşil insan, kızıl AI</li>
+      </ol>
+    </div>
+
+    <div class="loading" id="loadingState" hidden>
+      <div class="loading-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="loading-lead serif">Metin inceleniyor…</p>
+      <p class="loading-sub mono">paragraflar ayrılıyor · model puanlıyor</p>
+    </div>
+
+    <div class="result" id="result" hidden data-band="">
+      <div class="result-head">
+        <div class="head-left">
+          <span class="band-pill mono" id="bandPill">—</span>
+          <div class="score-wrap">
+            <span class="score mono" id="score">0.00</span>
+            <span class="score-label mono">AI olasılığı</span>
+          </div>
+          <div class="sig-strip mono" id="sigStrip" hidden></div>
+        </div>
+        <div class="gauge" id="gauge" aria-hidden="true">
+          <div class="gauge-center">
+            <span class="gauge-pct mono"><span id="gaugePct">0</span><span class="pct-sign">%</span></span>
+            <span class="gauge-cap mono">AI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stale-note" id="staleNote" hidden role="status">
+        <span class="mono">metin değişti · sonuç eski metne ait</span>
+        <button type="button" class="btn tiny ghost mono" id="reanalyzeBtn">Yeniden analiz et</button>
+      </div>
+
+      <section class="heatmap-sec">
+        <div class="sec-head">
+          <h2 class="serif">Cümle cümlesi</h2>
+          <div class="legend mono" aria-hidden="true">
+            <span class="lg lg-h">İnsan</span>
+            <span class="lg lg-u">Belirsiz</span>
+            <span class="lg lg-a">AI</span>
+          </div>
+        </div>
+        <p class="heatmap" id="heatmap"></p>
+      </section>
+
+      <section class="signals-sec">
+        <h2 class="serif">Sinyaller</h2>
+        <div class="signal">
+          <div class="sig-top">
+            <span class="sig-name">Cümle çeşitliliği</span>
+            <span class="sig-key mono">burstiness</span>
+            <span class="sig-val mono" id="sigBurstVal">0.00</span>
+          </div>
+          <div class="bar"><i id="sigBurstBar" class="fill-h"></i></div>
+          <p class="sig-note">Yüksek = insan gibi: cümle uzunlukları arasında kırpık değişim.</p>
+        </div>
+        <div class="signal">
+          <div class="sig-top">
+            <span class="sig-name">Kalıp bitişleri</span>
+            <span class="sig-key mono">suffix_monotony</span>
+            <span class="sig-val mono" id="sigSuffVal">0.00</span>
+          </div>
+          <div class="bar"><i id="sigSuffBar" class="fill-a"></i></div>
+          <p class="sig-note">Yüksek = AI gibi: -dır / -dir benzeri tek kalıplı bitişler.</p>
+        </div>
+        <div class="signal">
+          <div class="sig-top">
+            <span class="sig-name">Geçiş kalıpları</span>
+            <span class="sig-key mono">transition_density</span>
+            <span class="sig-val mono" id="sigTransVal">0.00</span>
+          </div>
+          <div class="bar"><i id="sigTransBar" class="fill-a"></i></div>
+          <p class="sig-note">Yüksek = AI gibi: “ancak”, “bu nedenle” tekrarları.</p>
+        </div>
+      </section>
+
+      <footer class="result-foot">
+        <div class="meta">
+          <span class="meta-badge mono" id="modelBadge">—</span>
+          <span class="meta-badge mono" id="langBadge">—</span>
+          <span class="meta-badge mono" id="wordsBadge">—</span>
+          <span class="meta-badge mono" id="timeBadge">—</span>
+          <button type="button" class="btn tiny ghost mono" id="copyBtn">Sonucu kopyala</button>
+        </div>
+        <p class="disclaimer" id="disclaimer">Bu sonuç kanıt değil, triyajdır. Kısa metinlerde ve akademik yazıda yanılabilir; nihai kararı bir insan vermelidir.</p>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot mono shell">
+  <span>İz · yerel demo</span>
+  <span>hiçbir veri dışarı gitmez · sonuçlar triyaj niteliğindedir</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

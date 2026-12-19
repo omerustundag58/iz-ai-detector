@@ -1,0 +1,27 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Rust
+server/target/
+
+# Environment & secrets
+.env
+.env.*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Model weights / caches (weights live outside the repo)
+*.safetensors
+*.gguf
+*.onnx
+*.h5
+.cache/

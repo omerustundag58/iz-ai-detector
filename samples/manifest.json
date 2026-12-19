@@ -1,0 +1,8 @@
+[
+  {"id":"insan-tr","title":"İnsan metni","description":"Kişisel, düzensiz bir anlatı","file":"insan-tr.txt","expected":"likely_human"},
+  {"id":"ai-tr","title":"AI metni","description":"ChatGPT tarzı deneme","file":"ai-tr.txt","expected":"likely_ai"},
+  {"id":"karisik-tr","title":"Karışık metin","description":"İnsan giriş, AI gövde","file":"karisik-tr.txt","expected":"uncertain"},
+  {"id":"akademik-tr","title":"Akademik metin","description":"Resmî ama insan yazımı","file":"akademik-tr.txt","expected":"likely_human"},
+  {"id":"human-en","title":"Human (EN)","description":"Personal anecdote","file":"human-en.txt","expected":"likely_human"},
+  {"id":"ai-en","title":"AI (EN)","description":"Polished generic essay","file":"ai-en.txt","expected":"likely_ai"}
+]
