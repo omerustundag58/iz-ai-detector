@@ -44,10 +44,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -85,8 +82,8 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.omer.izdetector.data.AnalyzeResponse
-import com.omer.izdetector.data.ApiException
-import com.omer.izdetector.data.DetectorApi
+import com.omer.izdetector.data.AnalyzerException
+import com.omer.izdetector.data.OnDeviceAnalyzer
 import com.omer.izdetector.data.Sentence
 import com.omer.izdetector.ui.theme.Amber
 import com.omer.izdetector.ui.theme.Coral
@@ -101,8 +98,10 @@ import com.omer.izdetector.ui.theme.PanelRaised
 import com.omer.izdetector.ui.theme.Paper
 import java.util.Locale
 import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private data class Sample(val label: String, val file: String)
 
@@ -120,26 +119,26 @@ private val Whitespace = Regex("\\s+")
 @Composable
 fun IzScreen() {
     val context = LocalContext.current
-    val prefs = remember { context.getSharedPreferences("iz", Context.MODE_PRIVATE) }
+    val analyzer = remember(context) { OnDeviceAnalyzer(context) }
     val scope = rememberCoroutineScope()
     val clipboard = LocalClipboardManager.current
     val scroll = rememberScrollState()
     val resultBringIntoView = remember { BringIntoViewRequester() }
 
-    var apiBase by remember {
-        mutableStateOf(prefs.getString("api_base", "http://10.0.2.2:3000") ?: "http://10.0.2.2:3000")
-    }
     var text by remember { mutableStateOf("") }
     var result by remember { mutableStateOf<AnalyzeResponse?>(null) }
     var resultText by remember { mutableStateOf<String?>(null) }
     var loading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     var selectedSample by remember { mutableStateOf<String?>(null) }
-    var showApiDialog by remember { mutableStateOf(false) }
     var copied by remember { mutableStateOf(false) }
 
     val words = remember(text) { countWords(text) }
     val stale = result != null && resultText != null && text.trim() != resultText
+
+    LaunchedEffect(analyzer) {
+        runCatching { withContext(Dispatchers.Default) { analyzer.warmUp() } }
+    }
 
     fun analyze() {
         if (loading) return
@@ -160,10 +159,10 @@ fun IzScreen() {
         loading = true
         scope.launch {
             try {
-                val response = DetectorApi.analyze(apiBase, snapshot)
+                val response = withContext(Dispatchers.Default) { analyzer.analyze(snapshot) }
                 result = response
                 resultText = snapshot
-            } catch (e: ApiException) {
+            } catch (e: AnalyzerException) {
                 error = e.message ?: "Analiz başarısız."
             } catch (e: Exception) {
                 error = "Beklenmeyen hata: ${e.message ?: "bilinmeyen"}"
@@ -225,7 +224,6 @@ fun IzScreen() {
             Header(
                 model = result?.model,
                 language = result?.language,
-                onApiClick = { showApiDialog = true },
             )
             Spacer(Modifier.height(20.dp))
 
@@ -275,26 +273,13 @@ fun IzScreen() {
             }
 
             Spacer(Modifier.height(18.dp))
-            Footer(apiBase)
+            Footer()
         }
-    }
-
-    if (showApiDialog) {
-        ApiDialog(
-            initial = apiBase,
-            onDismiss = { showApiDialog = false },
-            onSave = { value ->
-                val normalized = normalizeBaseUrl(value)
-                apiBase = normalized
-                prefs.edit().putString("api_base", normalized).apply()
-                showApiDialog = false
-            },
-        )
     }
 }
 
 @Composable
-private fun Header(model: String?, language: String?, onApiClick: () -> Unit) {
+private fun Header(model: String?, language: String?) {
     Row(
         Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -314,13 +299,12 @@ private fun Header(model: String?, language: String?, onApiClick: () -> Unit) {
             Modifier
                 .clip(CircleShape)
                 .border(1.dp, Line, CircleShape)
-                .clickable(onClick = onApiClick)
                 .padding(horizontal = 10.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Box(Modifier.size(5.dp).clip(CircleShape).background(Lime))
-            Text("API", color = Muted, fontFamily = FontFamily.Monospace, fontSize = 9.sp)
+            Text("CİHAZDA", color = Muted, fontFamily = FontFamily.Monospace, fontSize = 9.sp)
         }
     }
     Spacer(Modifier.height(3.dp))
@@ -622,7 +606,7 @@ private fun LoadingCard() {
             )
             Spacer(Modifier.height(5.dp))
             Text(
-                "Paragraflar ayrılıyor · model puanlıyor",
+                "Model cihazda çalışıyor · paragraflar puanlanıyor",
                 color = Muted,
                 fontFamily = FontFamily.Monospace,
                 fontSize = 9.sp,
@@ -1044,7 +1028,7 @@ private fun Disclaimer(text: String) {
 }
 
 @Composable
-private fun Footer(apiBase: String) {
+private fun Footer() {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(
             "İz · yerel demo",
@@ -1054,7 +1038,7 @@ private fun Footer(apiBase: String) {
         )
         Spacer(Modifier.weight(1f))
         Text(
-            apiBase.removePrefix("http://").removePrefix("https://"),
+            "cihazda · internet yok",
             color = Faint,
             fontFamily = FontFamily.Monospace,
             fontSize = 8.sp,
@@ -1068,71 +1052,6 @@ private fun Footer(apiBase: String) {
         color = Faint,
         fontFamily = FontFamily.Monospace,
         fontSize = 8.sp,
-    )
-}
-
-@Composable
-private fun ApiDialog(initial: String, onDismiss: () -> Unit, onSave: (String) -> Unit) {
-    var draft by remember { mutableStateOf(initial) }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = PanelRaised,
-        shape = RoundedCornerShape(14.dp),
-        title = {
-            Text(
-                "ML servisi",
-                color = Paper,
-                fontFamily = FontFamily.Serif,
-                fontSize = 22.sp,
-            )
-        },
-        text = {
-            Column {
-                Text(
-                    "Uygulama, analizi yerel Rust/Python servisine gönderir. Emülatörde varsayılan adres 10.0.2.2'dir.",
-                    color = Muted,
-                    fontSize = 12.sp,
-                    lineHeight = 18.sp,
-                )
-                Spacer(Modifier.height(12.dp))
-                OutlinedTextField(
-                    value = draft,
-                    onValueChange = { draft = it },
-                    singleLine = true,
-                    label = { Text("API adresi") },
-                    keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Uri,
-                        imeAction = ImeAction.Done,
-                    ),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = Paper,
-                        unfocusedTextColor = Paper,
-                        cursorColor = Lime,
-                        focusedBorderColor = Lime,
-                        unfocusedBorderColor = Line,
-                        focusedLabelColor = Lime,
-                        unfocusedLabelColor = Muted,
-                    ),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                Spacer(Modifier.height(7.dp))
-                Text(
-                    "Fiziksel cihazda bilgisayarın LAN IP'sini kullanın.",
-                    color = Faint,
-                    fontSize = 10.sp,
-                )
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = { onSave(draft) }) {
-                Text("Kaydet", color = Lime, fontFamily = FontFamily.Monospace, fontSize = 11.sp)
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text("Vazgeç", color = Muted, fontFamily = FontFamily.Monospace, fontSize = 11.sp)
-            }
-        },
     )
 }
 
@@ -1211,10 +1130,3 @@ private fun copyText(result: AnalyzeResponse): String {
 private fun readAsset(context: Context, path: String): String? = runCatching {
     context.assets.open(path).bufferedReader(Charsets.UTF_8).use { it.readText() }.trim()
 }.getOrNull()
-
-private fun normalizeBaseUrl(value: String): String {
-    val trimmed = value.trim().trimEnd('/')
-    if (trimmed.isEmpty()) return "http://10.0.2.2:3000"
-    return if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) trimmed
-    else "http://$trimmed"
-}

@@ -1,0 +1,476 @@
+{
+ "ai-en.txt": {
+  "band": "likely_ai",
+  "score": 0.9998,
+  "sentences": [
+   {
+    "text": "Artificial intelligence plays a crucial role in modern education by transforming the way students learn and teachers instruct.",
+    "score": 0.9928,
+    "words": 18,
+    "paragraph": 0
+   },
+   {
+    "text": "Through adaptive learning platforms, educational content can be tailored to the individual needs of each learner, allowing students to progress at a pace that suits their abilities.",
+    "score": 1.0,
+    "words": 27,
+    "paragraph": 0
+   },
+   {
+    "text": "Furthermore, intelligent tutoring systems provide immediate feedback, which helps learners identify their strengths and address their weaknesses more effectively.",
+    "score": 1.0,
+    "words": 19,
+    "paragraph": 0
+   },
+   {
+    "text": "Moreover, artificial intelligence supports educators by automating administrative tasks such as grading and attendance tracking, thereby freeing up valuable time for meaningful interaction with students.",
+    "score": 1.0,
+    "words": 25,
+    "paragraph": 1
+   },
+   {
+    "text": "Teachers can use data-driven insights to design lessons that respond to the evolving needs of their classrooms, while students benefit from resources that are available at any time.",
+    "score": 0.9997,
+    "words": 28,
+    "paragraph": 1
+   },
+   {
+    "text": "In conclusion, artificial intelligence offers significant opportunities to enhance teaching and learning.",
+    "score": 1.0,
+    "words": 12,
+    "paragraph": 2
+   },
+   {
+    "text": "Nevertheless, it should be regarded as a complement to, rather than a replacement for, the guidance and creativity that human educators bring to the learning environment.",
+    "score": 0.9866,
+    "words": 26,
+    "paragraph": 2
+   }
+  ],
+  "signals": {
+   "burstiness": 0.275,
+   "suffix_monotony": 0.0,
+   "transition_density": 0.484
+  },
+  "model": "RoBERTa · EN",
+  "model_id": "fakespot-ai/roberta-base-ai-text-detection-v1",
+  "language": "en",
+  "word_count": 155,
+  "disclaimer": "Bu sonuç kanıt değil, triyajdır. Kısa metinlerde, akademik yazıda ve yeniden yazılmış (paraphrase) metinlerde yanılabilir; nihai kararı bir insan vermelidir."
+ },
+ "ai-tr.txt": {
+  "band": "likely_ai",
+  "score": 0.9512,
+  "sentences": [
+   {
+    "text": "Günümüzde yapay zekâ teknolojileri, eğitim süreçlerini önemli ölçüde dönüştürmeye başlamıştır.",
+    "score": 0.8735,
+    "words": 10,
+    "paragraph": 0
+   },
+   {
+    "text": "Öğrenciler, kişiselleştirilmiş öğrenme imkânları sayesinde konuları kendi hızlarında tekrar edebilmekte ve anlamadıkları noktaları yeniden çalışabilmektedir.",
+    "score": 0.9404,
+    "words": 15,
+    "paragraph": 0
+   },
+   {
+    "text": "Bu bağlamda öğretmenler de içerik hazırlama, değerlendirme ve geri bildirim gibi zaman alan görevlerini daha verimli biçimde yürütebilmektedir.",
+    "score": 0.8452,
+    "words": 18,
+    "paragraph": 0
+   },
+   {
+    "text": "Ayrıca bu durum, öğretmenlerin sınıf içi etkileşime ayıracakları zamanı artırmasına ve her öğrencinin ihtiyacına daha yakından odaklanmasına olanak tanımaktadır.",
+    "score": 0.9409,
+    "words": 19,
+    "paragraph": 0
+   },
+   {
+    "text": "Yapay zekâ destekli sistemler, öğrencilerin güçlü ve zayıf yönlerini belirleyerek uyarlanabilir öğrenme deneyimleri sunabilmektedir.",
+    "score": 0.9451,
+    "words": 14,
+    "paragraph": 1
+   },
+   {
+    "text": "Bu durum, her öğrencinin kendi temposunda ilerlemesine olanak tanımakta ve öğrenme sürecini daha esnek hâle getirmektedir.",
+    "score": 0.9652,
+    "words": 16,
+    "paragraph": 1
+   },
+   {
+    "text": "Bununla birlikte bu teknolojilerin eğitimde ikame değil, tamamlayıcı nitelikte değerlendirilmesi gerekmektedir; öğretmenin rehberlik etme, motivasyon sağlama ve eleştirel düşünceyi geliştirme konusundaki rolü vazgeçilmezdir.",
+    "score": 1.0,
+    "words": 23,
+    "paragraph": 1
+   },
+   {
+    "text": "Sonuç olarak yapay zekâ, eğitim alanında önemli fırsatlar sunarken etik ve pedagojik boyutların da dikkatle ele alınmasını gerektirmektedir.",
+    "score": 1.0,
+    "words": 18,
+    "paragraph": 2
+   },
+   {
+    "text": "Teknolojinin doğru ve dengeli biçimde kullanılması, hem öğretmenlerin hem de öğrencilerin yararına olan bir öğrenme ortamının kurulmasına katkı sağlayabilmektedir.",
+    "score": 1.0,
+    "words": 19,
+    "paragraph": 2
+   },
+   {
+    "text": "Böylece teknoloji, eğitimin niteliğini artıran bir araç hâline gelebilmektedir.",
+    "score": 0.8277,
+    "words": 9,
+    "paragraph": 2
+   }
+  ],
+  "signals": {
+   "burstiness": 0.28,
+   "suffix_monotony": 1.0,
+   "transition_density": 0.776
+  },
+  "model": "BERTurk v11",
+  "model_id": "ads2009/turkish-ai-text-detector-berturk-v11-gemini",
+  "language": "tr",
+  "word_count": 161,
+  "disclaimer": "Bu sonuç kanıt değil, triyajdır. Kısa metinlerde, akademik yazıda ve yeniden yazılmış (paraphrase) metinlerde yanılabilir; nihai kararı bir insan vermelidir."
+ },
+ "akademik-tr.txt": {
+  "band": "likely_ai",
+  "score": 0.9361,
+  "sentences": [
+   {
+    "text": "Kentleşme sürecinin sosyolojik sonuçları üzerinden gidilecek olursa, mahalle bağının zayıflaması şaşırtıcı olmayabilir; nitekim bu durum daha önceki çalışmalarla da uyuşmaktadır (Kaya, 2021).",
+    "score": 0.9602,
+    "words": 22,
+    "paragraph": 0
+   },
+   {
+    "text": "Öte yandan Kaya'nın örnekleminin yalnızca iki büyük şehri kapsaması — ki bu eleştiri literatürde de dile getirilmiştir — bulguların genellenebilirliğini sınırlar niteliktedir.",
+    "score": 0.961,
+    "words": 22,
+    "paragraph": 0
+   },
+   {
+    "text": "Görüşmelere katılan katılımcıların çoğu, komşuluk ilişkilerinin dijital ortama taşındığını söylemişse de (bire bir görüşmelerin yerini mesajlaşmanın alması, bir yandan da beklenmedik biçimde dayanışmayı canlandırmıştır: ölüm haberlerinin hızla yayılması, taziye ziyaretlerinin organize edilmesi gibi), bu bulgunun ileri araştırmalarda nicel verilerle desteklenmesi gerekmektedir.",
+    "score": 0.9591,
+    "words": 41,
+    "paragraph": 0
+   },
+   {
+    "text": "Bu husus, özellikle mahallenin fiziksel sınırlarının yeniden tanımlanması sorunuyla birleştiğinde daha da karmaşık bir görünüm arz etmektedir.",
+    "score": 0.9612,
+    "words": 17,
+    "paragraph": 0
+   },
+   {
+    "text": "Elbette buradaki değerlendirmelerin, tek bir semt üzerinden yapılan gözlemlerle sınırlandırılmış olması da kabul edilmelidir.",
+    "score": 0.7671,
+    "words": 14,
+    "paragraph": 0
+   },
+   {
+    "text": "Sonuç itibarıyla kentlileşme ile toplumsal sermaye arasındaki ilişkinin doğrusal olduğunu ileri sürmek — en azından mevcut veri seti için — erken bir yargı olacaktır.",
+    "score": 0.9606,
+    "words": 24,
+    "paragraph": 0
+   },
+   {
+    "text": "Buradan hareketle, esnaf odaları ve mahalle muhtarlıkları gibi kurumların aracılı rolü, izleyen bölümlerde ayrıntılı biçimde tartışılacaktır.",
+    "score": 0.8948,
+    "words": 16,
+    "paragraph": 0
+   }
+  ],
+  "signals": {
+   "burstiness": 0.417,
+   "suffix_monotony": 0.857,
+   "transition_density": 0.321
+  },
+  "model": "BERTurk v11",
+  "model_id": "ads2009/turkish-ai-text-detector-berturk-v11-gemini",
+  "language": "tr",
+  "word_count": 156,
+  "disclaimer": "Bu sonuç kanıt değil, triyajdır. Kısa metinlerde, akademik yazıda ve yeniden yazılmış (paraphrase) metinlerde yanılabilir; nihai kararı bir insan vermelidir."
+ },
+ "human-en.txt": {
+  "band": "likely_human",
+  "score": 0.3847,
+  "sentences": [
+   {
+    "text": "So we moved into the new place on Saturday, and of course the elevator decided to die that exact morning.",
+    "score": 0.3071,
+    "words": 20,
+    "paragraph": 0
+   },
+   {
+    "text": "Three flights of stairs, a mattress, and two movers who kept calling my cat the little manager because he sat on the landing supervising.",
+    "score": 0.0,
+    "words": 24,
+    "paragraph": 0
+   },
+   {
+    "text": "By noon my arms were noodles.",
+    "score": 0.3145,
+    "words": 6,
+    "paragraph": 0
+   },
+   {
+    "text": "Then came the box situation: I'd labeled everything in permanent marker, except the one box that actually mattered, which had no label at all.",
+    "score": 0.8502,
+    "words": 24,
+    "paragraph": 0
+   },
+   {
+    "text": "My kitchen stuff, apparently.",
+    "score": 0.2301,
+    "words": 4,
+    "paragraph": 0
+   },
+   {
+    "text": "Still missing the colander.",
+    "score": 0.2306,
+    "words": 4,
+    "paragraph": 0
+   },
+   {
+    "text": "It turned up in the bathroom, two days later, wrapped in a shower curtain.",
+    "score": 0.7589,
+    "words": 14,
+    "paragraph": 0
+   },
+   {
+    "text": "Why.",
+    "score": 0.3459,
+    "words": 1,
+    "paragraph": 0
+   },
+   {
+    "text": "No idea.",
+    "score": 0.3938,
+    "words": 2,
+    "paragraph": 0
+   },
+   {
+    "text": "Anyway, that night we ordered pizza and ate it on the floor because the table was behind four other boxes.",
+    "score": 0.6253,
+    "words": 20,
+    "paragraph": 0
+   },
+   {
+    "text": "Honestly?",
+    "score": 0.3596,
+    "words": 1,
+    "paragraph": 0
+   },
+   {
+    "text": "Fine.",
+    "score": 0.3535,
+    "words": 1,
+    "paragraph": 0
+   },
+   {
+    "text": "Best meal I've had in months, and my back hates me for it.",
+    "score": 0.0253,
+    "words": 13,
+    "paragraph": 0
+   }
+  ],
+  "signals": {
+   "burstiness": 0.95,
+   "suffix_monotony": 0.0,
+   "transition_density": 0.0
+  },
+  "model": "RoBERTa · EN",
+  "model_id": "fakespot-ai/roberta-base-ai-text-detection-v1",
+  "language": "en",
+  "word_count": 134,
+  "disclaimer": "Bu sonuç kanıt değil, triyajdır. Kısa metinlerde, akademik yazıda ve yeniden yazılmış (paraphrase) metinlerde yanılabilir; nihai kararı bir insan vermelidir."
+ },
+ "insan-tr.txt": {
+  "band": "likely_human",
+  "score": 0.0174,
+  "sentences": [
+   {
+    "text": "Geçen hafta sonu arkadaşlarımla Eskişehir'e gittik.",
+    "score": 0.133,
+    "words": 6,
+    "paragraph": 0
+   },
+   {
+    "text": "Aslında plan yok gibiydi, Cuma akşamı hadi gidelim mi diye başlayan bir sohbetten çıktı her şey.",
+    "score": 0.2341,
+    "words": 16,
+    "paragraph": 0
+   },
+   {
+    "text": "Biletlere karar verdiğimizde gece yarısıydı; sabahın altısında yola çıktık.",
+    "score": 0.1556,
+    "words": 9,
+    "paragraph": 0
+   },
+   {
+    "text": "Sabahın körü, yol bomboş, hepimiz yarı uyanıktık.",
+    "score": 0.0954,
+    "words": 7,
+    "paragraph": 0
+   },
+   {
+    "text": "Porsuk'un kenarında yürüdük, bir yerde çay içtim, çok güzeldi ama işte o kadar da.",
+    "score": 0.0,
+    "words": 14,
+    "paragraph": 0
+   },
+   {
+    "text": "Öğlen bal ekmek yedik, balı ekmekten önce sürmeyi bilmeyen Murat'a yine güldük.",
+    "score": 0.0651,
+    "words": 12,
+    "paragraph": 0
+   },
+   {
+    "text": "Akşam yemek istediğimizde küçük bir sorun çıktı: cüzdanım otelde kalmış.",
+    "score": 0.207,
+    "words": 10,
+    "paragraph": 0
+   },
+   {
+    "text": "Ayşe kurtardı beni, yine borç yazdım defterine.",
+    "score": 0.0,
+    "words": 7,
+    "paragraph": 0
+   },
+   {
+    "text": "Bu arada üçüncü sefer, son seyahatte de borçtaydım.",
+    "score": 0.0954,
+    "words": 8,
+    "paragraph": 0
+   },
+   {
+    "text": "Odunpazarı'ndaki evleri gezdik, fotoğraf çektim ama çoğu bulanık çıktı; ellerim titredi yoksa telefon mu oynadı, anlamadım.",
+    "score": 0.0,
+    "words": 16,
+    "paragraph": 0
+   },
+   {
+    "text": "Dönüş otobüsünde hepimiz uyuduk, şoförün çaldığı eski şarkı yüzünden bir ara gülümsedim.",
+    "score": 0.2031,
+    "words": 12,
+    "paragraph": 0
+   },
+   {
+    "text": "Küçük bir şey, aklımda kaldı.",
+    "score": 0.0529,
+    "words": 5,
+    "paragraph": 0
+   },
+   {
+    "text": "Pazartesi ise işe gelmeden önce ekmek almayı unuttum, her zamanki gibi.",
+    "score": 0.1691,
+    "words": 11,
+    "paragraph": 0
+   },
+   {
+    "text": "Kısacası güzel bir hafta sonuydu; bugün yorgunluktan ölmemin sebebi de o galiba.",
+    "score": 0.1607,
+    "words": 12,
+    "paragraph": 0
+   }
+  ],
+  "signals": {
+   "burstiness": 0.366,
+   "suffix_monotony": 0.0,
+   "transition_density": 0.0
+  },
+  "model": "BERTurk v11",
+  "model_id": "ads2009/turkish-ai-text-detector-berturk-v11-gemini",
+  "language": "tr",
+  "word_count": 145,
+  "disclaimer": "Bu sonuç kanıt değil, triyajdır. Kısa metinlerde, akademik yazıda ve yeniden yazılmış (paraphrase) metinlerde yanılabilir; nihai kararı bir insan vermelidir."
+ },
+ "karisik-tr.txt": {
+  "band": "uncertain",
+  "score": 0.4998,
+  "sentences": [
+   {
+    "text": "Dün gece final sınavına çalışırken üç saatimi istatistik sorularına harcadım, en sonunda bir tanesini anlamayınca yapay zekâya soru sormaya başladım.",
+    "score": 0.0,
+    "words": 20,
+    "paragraph": 0
+   },
+   {
+    "text": "Güzel anlattı da ben yine karıştırdım.",
+    "score": 0.0,
+    "words": 6,
+    "paragraph": 0
+   },
+   {
+    "text": "Arada kahve molası verdim, o sırada su ısıtıcısının üstünü açık bıraktığımı fark ettim.",
+    "score": 0.2032,
+    "words": 13,
+    "paragraph": 0
+   },
+   {
+    "text": "Sonunda konuyu kaptım galiba, bakalım sınavda ne çıkacak.",
+    "score": 0.0636,
+    "words": 8,
+    "paragraph": 0
+   },
+   {
+    "text": "Sabaha karşı dörtte yattım, bugün zombi gibi geziniyorum.",
+    "score": 0.0223,
+    "words": 8,
+    "paragraph": 0
+   },
+   {
+    "text": "Tekrar etmem lazım ama canım istemiyor.",
+    "score": 0.0143,
+    "words": 6,
+    "paragraph": 0
+   },
+   {
+    "text": "Bu bağlamda yapay zekâ araçlarının bireysel çalışma alışkanlıkları üzerindeki etkisi dikkatle değerlendirilmelidir.",
+    "score": 0.5864,
+    "words": 12,
+    "paragraph": 1
+   },
+   {
+    "text": "Öğrenciler, karmaşık konuları sade bir dille açıklayabilmekte ve böylece anlama sürecini kendi hızlarında ilerletebilmektedir.",
+    "score": 0.7437,
+    "words": 14,
+    "paragraph": 1
+   },
+   {
+    "text": "Ayrıca bu sistemler, zayıf noktaların belirlenmesine yardımcı olarak bireyselleştirilmiş çalışma planlarının oluşturulmasını kolaylaştırmaktadır; bu durum, sınav öncesi hazırlık süreçlerinin daha sistematik biçimde yürütülmesine de olanak tanımaktadır.",
+    "score": 0.8385,
+    "words": 26,
+    "paragraph": 1
+   },
+   {
+    "text": "Bununla birlikte bu araçların pasif bir kullanım alışkanlığına dönüşmemesi gerekmektedir; öğrencinin, sunulan içeriği sorgulaması ve elde ettiği bilgileri güvenilir kaynaklardan doğrulaması büyük önem taşımaktadır.",
+    "score": 0.8382,
+    "words": 24,
+    "paragraph": 1
+   },
+   {
+    "text": "Öğrenme sürecinin sürdürülebilirliği de bu dengenin korunmasına bağlıdır.",
+    "score": 0.6271,
+    "words": 8,
+    "paragraph": 1
+   },
+   {
+    "text": "Sonuç olarak yapay zekâ, doğru ve dengeli biçimde kullanıldığında öğrenme sürecine önemli katkılar sunabilmektedir; bu katkının kalitesi ise kullanım amacına ve gösterilen bilinçli yaklaşıma bağlıdır.",
+    "score": 0.8386,
+    "words": 25,
+    "paragraph": 1
+   }
+  ],
+  "signals": {
+   "burstiness": 0.574,
+   "suffix_monotony": 0.5,
+   "transition_density": 0.588
+  },
+  "model": "BERTurk v11",
+  "model_id": "ads2009/turkish-ai-text-detector-berturk-v11-gemini",
+  "language": "tr",
+  "word_count": 170,
+  "disclaimer": "Bu sonuç kanıt değil, triyajdır. Kısa metinlerde, akademik yazıda ve yeniden yazılmış (paraphrase) metinlerde yanılabilir; nihai kararı bir insan vermelidir."
+ }
+}
