@@ -1,6 +1,7 @@
 package com.omer.izdetector.ui
 
 import android.content.Context
+import com.omer.izdetector.R
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.RepeatMode
@@ -12,6 +13,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -68,6 +70,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
@@ -296,22 +299,14 @@ private fun Header(model: String?, language: String?, onApiClick: () -> Unit) {
         Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(verticalAlignment = Alignment.Top) {
-            Text(
-                text = "İz",
-                color = Paper,
-                fontFamily = FontFamily.Serif,
-                fontWeight = FontWeight.Bold,
-                fontSize = 34.sp,
-                letterSpacing = (-1).sp,
-                lineHeight = 38.sp,
-            )
-            Box(
-                Modifier
-                    .padding(top = 7.dp, start = 4.dp)
-                    .size(8.dp)
-                    .clip(CircleShape)
-                    .background(Lime),
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Image(
+                painter = painterResource(R.drawable.iz_logo),
+                contentDescription = "İz",
+                modifier = Modifier
+                    .size(42.dp)
+                    .clip(RoundedCornerShape(9.dp))
+                    .border(1.dp, Line, RoundedCornerShape(9.dp)),
             )
         }
         Spacer(Modifier.weight(1f))
